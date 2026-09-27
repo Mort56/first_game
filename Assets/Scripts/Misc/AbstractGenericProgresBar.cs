@@ -14,7 +14,7 @@ public abstract class AbstractGenericProgressBar<T> : MonoBehaviour where T : Mo
         progressBar.fillAmount = 0f;
     }
 
-    protected virtual void Update()
+    protected virtual void FixedUpdate()
     {
         progressBar.fillAmount = Mathf.MoveTowards(progressBar.fillAmount, targetNormalized, changeSpeed * Time.deltaTime);   
     }

@@ -47,13 +47,14 @@ public class Health : MonoBehaviour
 
     public void ChangeMaxHealth(float newMaxHealth)
     {
-        maxHealth = newMaxHealth;
+        maxHealth += newMaxHealth;
         _currentHealth = maxHealth;
     }
 
     private IEnumerator DieCoroutine()
     {
         yield return _waitDeathDuration;
+        GameInfo.instance.ChangeNumberOfMurders();
         gameObject.SetActive(false);
     }
 }

@@ -6,10 +6,13 @@ public class EnemySpawnersController : MonoBehaviour
 {
     [SerializeField] private List<EnemySpawner> enemySpawnersController;
     [SerializeField] private SpriteRenderer mapSpriteRenderer;
-    [SerializeField] private int minEnemySpawn;
-    [SerializeField] private int maxEnemySpawn;
+    [SerializeField] private int minEnemySpawn = 2;
+    [SerializeField] private int maxEnemySpawn = 4;
     [SerializeField] private float spawnDuration;
+    [SerializeField] private float timeToIncreaseLevelDifficulty = 60f;
 
+    private WaitForSeconds _timeToChangeDifficulty;
+    private int _enemySpawnDifficultyModifier;
     private List<float> _enemySpawnChances;
     private WaitForSeconds _waitSpawnDuration;
     private EnemyController _currentEnemy;
@@ -23,6 +26,8 @@ public class EnemySpawnersController : MonoBehaviour
         _waitSpawnDuration = new WaitForSeconds(spawnDuration);
         _maxMapXSize = mapSpriteRenderer.bounds.size.x;
         _maxMapYSize = mapSpriteRenderer.bounds.size.y;
+        _timeToChangeDifficulty = new WaitForSeconds(timeToIncreaseLevelDifficulty);
+        StartCoroutine(ChangeDifficultyCoroutine());
     }
 
     private void Start()
@@ -83,5 +88,15 @@ public class EnemySpawnersController : MonoBehaviour
         var x = Random.Range(-boundsX, boundsX);
         var y = Random.Range(-boundsY, boundsY);
         return new Vector3(x, y, 0);
+    }
+
+    private IEnumerator ChangeDifficultyCoroutine()
+    {
+        while (true)
+        {
+            yield return _timeToChangeDifficulty;
+            minEnemySpawn += _enemySpawnDifficultyModifier;
+            maxEnemySpawn += _enemySpawnDifficultyModifier;
+        }
     }
 }

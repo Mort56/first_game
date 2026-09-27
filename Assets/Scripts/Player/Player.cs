@@ -71,4 +71,42 @@ public class Player : MonoBehaviour
     {
         _ñanMove = true;
     }
+
+    public void Increase(TypeOfComponentsChangedByUpgradeCards component, float value)
+    {
+        switch (component)
+        {
+            case TypeOfComponentsChangedByUpgradeCards.Health:
+                health.ChangeMaxHealth(value);
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Damage:
+                damage += value;
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Speed:
+                defaultSpeed += value;
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Luck:
+                luck += value;
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.AttackCooldown:
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Count:
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Shield:
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Stamina:
+                break;
+
+            case TypeOfComponentsChangedByUpgradeCards.Vampirism:
+                break;
+        }    
+
+    }
 }

@@ -9,10 +9,8 @@ public class ExperienceManager : MonoBehaviour
     [SerializeField] private float minExperienceByOrb = 8f;
     [SerializeField] private float maxExperienceByOrb = 12f;
     private float _currentExperience;
-    public float ExperienceReuiredForUograde => experienceRequiredForUpgrade;
 
     public static ExperienceManager Instance;
-    public static event EventHandler onBarFilledUp;
 
     private void Awake()
     {
@@ -23,18 +21,19 @@ public class ExperienceManager : MonoBehaviour
     private void OnEnable()
     {
         ExperienceOrb.onTakeOrb += ExperienceOrb_onTakeOrb;
+        ExperienceBar.onBarFilledUp += ExperienceBar_onBarFilledUp;
     }
 
-    private void ExperienceOrb_onTakeOrb(object sender, System.EventArgs e)
+    private void ExperienceBar_onBarFilledUp(object sender, EventArgs e)
+    {
+        _currentExperience -= experienceRequiredForUpgrade;
+        experienceRequiredForUpgrade *= modifier;
+    }
+
+    private void ExperienceOrb_onTakeOrb(object sender, EventArgs e)
     {
         experienceByOrb = GetRandomExpirienceByOrb();
         _currentExperience += experienceByOrb;
-        if (_currentExperience >= experienceRequiredForUpgrade)
-        {
-            _currentExperience -= experienceRequiredForUpgrade;
-            experienceRequiredForUpgrade *= modifier;
-            onBarFilledUp?.Invoke(this, new EventArgs());
-        }
     }
 
     private float GetRandomExpirienceByOrb()

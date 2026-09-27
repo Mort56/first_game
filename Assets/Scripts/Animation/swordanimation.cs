@@ -1,17 +1,31 @@
+using System.Collections;
 using UnityEngine;
 
 public class SwordAnimation : MonoBehaviour
 {
-    private static readonly int IsAttackedHash = Animator.StringToHash("isAttack");
-    private bool _isAttack = false;
+    private static readonly int IsAttackHash = Animator.StringToHash("isAttack");
     [SerializeField] private Animator animator;
+    [SerializeField] private float attackCooldown;
+    private bool _isAttack = false;
+    private WaitForSeconds _attackCooldown;
 
-    void Update()
+    private void Awake()
     {
-        if (Input.GetKeyDown(KeyCode.F))
+        _attackCooldown = new WaitForSeconds(attackCooldown);
+    }
+
+    private void OnEnable()
+    {
+        StartCoroutine(SwordAttackCoroutine());
+    }
+
+    private IEnumerator SwordAttackCoroutine()
+    {
+        while (true)
         {
             _isAttack = !_isAttack;
-            animator.SetBool(IsAttackedHash, _isAttack);
+            yield return _attackCooldown;
+            animator.SetBool(IsAttackHash, _isAttack);
         }
     }
 }
