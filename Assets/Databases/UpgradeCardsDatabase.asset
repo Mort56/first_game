@@ -17,12 +17,12 @@ MonoBehaviour:
     icon: {fileID: 3864350503887087260, guid: 570b53c7c75ee0b4782b5dbe7078aa0b, type: 3}
     description: Increases your maximum health
     component: 0
-    value: 15
+    value: 5
   - id: 101
     icon: {fileID: -2458164482969902236, guid: 570b53c7c75ee0b4782b5dbe7078aa0b, type: 3}
     description: Your damage will be significantly increased
     component: 1
-    value: 10
+    value: 1
   - id: 102
     icon: {fileID: 4638006169361948786, guid: ad8a5fe0461f18e44a3f4aa5dce0b33c, type: 3}
     description: You will run a little faster
@@ -32,7 +32,7 @@ MonoBehaviour:
     icon: {fileID: 7262126753388570918, guid: 570b53c7c75ee0b4782b5dbe7078aa0b, type: 3}
     description: You will be able to attack enemies more frequently
     component: 3
-    value: 0.1
+    value: 0.05
   - id: 104
     icon: {fileID: 154400719458631472, guid: 8ee55a3ea8ef0b2408a902e83915ed29, type: 3}
     description: The number of weapon attacks increases
@@ -42,17 +42,17 @@ MonoBehaviour:
     icon: {fileID: 1835069795925024939, guid: ad8a5fe0461f18e44a3f4aa5dce0b33c, type: 3}
     description: You will steal health from your enemies
     component: 5
-    value: 2.5
+    value: 1
   - id: 106
     icon: {fileID: 4359793349532272074, guid: ad8a5fe0461f18e44a3f4aa5dce0b33c, type: 3}
     description: allows the character to run for longer
     component: 6
-    value: 10
+    value: 2
   - id: 107
     icon: {fileID: -4180153099788992263, guid: ad8a5fe0461f18e44a3f4aa5dce0b33c, type: 3}
     description: Shield partially protects you from damage
     component: 7
-    value: 2
+    value: 0.5
   - id: 108
     icon: {fileID: 6978476122321447959, guid: ad8a5fe0461f18e44a3f4aa5dce0b33c, type: 3}
     description: "Luck \u2014 a chance for a legendary card (or a chance for an epic

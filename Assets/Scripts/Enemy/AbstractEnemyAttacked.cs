@@ -6,6 +6,8 @@ public abstract class AbstractEnemyAttack : MonoBehaviour
     protected float damage;
     protected float contactDamage;
 
+    public float Damage => damage;
+
     protected virtual void Start()
     {
         if (enemyController != null)
@@ -25,5 +27,10 @@ public abstract class AbstractEnemyAttack : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
             Player.Instance.PlayerHealth.TakeDamage(contactDamage);
+    }
+
+    public void Increase(float value)
+    {
+        damage += value;
     }
 }

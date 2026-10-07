@@ -15,11 +15,17 @@ public class Player : MonoBehaviour
     [SerializeField] private Health health;
     [SerializeField] private float damage;
     [SerializeField] private float luck;
-    private bool _ñanMove = false;
+    [SerializeField] private Stamina stamina;
+    [SerializeField] private float vampirism;
+    private bool _canMove = false;
     private Vector2 _lastDirection;
     private Vector2 _movement;
     private float _speed;
 
+    public WeaponController ActiveWeapon => activeWeapon;
+    public Stamina PlayerStamina => stamina;
+    public float Vampirism => vampirism;
+    public float Speed => defaultSpeed;
     public float Damage => damage;
     public float Luck => luck;
     public Health PlayerHealth => health;
@@ -33,13 +39,13 @@ public class Player : MonoBehaviour
     private void Update()
     {
         _speed = defaultSpeed;
-        if (_ñanMove)
+        if (_canMove)
         {
             _movement.x = Input.GetAxisRaw("Horizontal");
             _movement.y = Input.GetAxisRaw("Vertical");
         }
 
-        if (Input.GetKey(KeyCode.LeftShift))
+        if (stamina.IsRun)
         {
             _speed *= speedMultiplier;
         }
@@ -50,7 +56,7 @@ public class Player : MonoBehaviour
             activeWeapon.ChangeTransform(_lastDirection);
         }
 
-        if (Input.anyKeyDown && !_ñanMove)
+        if (Input.anyKeyDown && !_canMove)
             animator.SetTrigger(GetUpHash);
     }
 
@@ -69,7 +75,7 @@ public class Player : MonoBehaviour
 
     public void EnableMovement()
     {
-        _ñanMove = true;
+        _canMove = true;
     }
 
     public void Increase(TypeOfComponentsChangedByUpgradeCards component, float value)
@@ -77,7 +83,7 @@ public class Player : MonoBehaviour
         switch (component)
         {
             case TypeOfComponentsChangedByUpgradeCards.Health:
-                health.ChangeMaxHealth(value);
+                health.Increase(component, value);
                 break;
 
             case TypeOfComponentsChangedByUpgradeCards.Damage:
@@ -93,18 +99,23 @@ public class Player : MonoBehaviour
                 break;
 
             case TypeOfComponentsChangedByUpgradeCards.AttackCooldown:
+                activeWeapon.Increase(component, value);
                 break;
 
             case TypeOfComponentsChangedByUpgradeCards.Count:
+                activeWeapon.Increase(component, value);
                 break;
 
             case TypeOfComponentsChangedByUpgradeCards.Shield:
+                PlayerHealth.Increase(component, value);
                 break;
 
             case TypeOfComponentsChangedByUpgradeCards.Stamina:
+                stamina.Increase(value);
                 break;
 
             case TypeOfComponentsChangedByUpgradeCards.Vampirism:
+                vampirism += value;
                 break;
         }    
 

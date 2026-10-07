@@ -19,6 +19,9 @@ public class Enemy
     [SerializeField] private float maxHealth;
     public float MaxHealth => maxHealth;
 
+    [SerializeField] private float shield;
+    public float Shield => shield;
+
     [SerializeField] private float damage;
     public float Damage => damage;
 

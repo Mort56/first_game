@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDatabase
   items:
   - id: 0
-    maxHealth: 100
-    damage: 10
+    maxHealth: 45
+    shield: 5
+    damage: 15
     speed: 3.2
     attackDistanceByX: 1
     attackDistanceByY: 0
@@ -23,7 +24,8 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 2
   - id: 1
-    maxHealth: 100
+    maxHealth: 45
+    shield: 5
     damage: 15
     speed: 2.8
     attackDistanceByX: 1
@@ -33,6 +35,7 @@ MonoBehaviour:
     orbCount: 2
   - id: 2
     maxHealth: 25
+    shield: 0
     damage: 10
     speed: 6
     attackDistanceByX: 2
@@ -41,8 +44,9 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 1
   - id: 3
-    maxHealth: 150
-    damage: 33
+    maxHealth: 75
+    shield: 25
+    damage: 30
     speed: 2
     attackDistanceByX: 1.5
     attackDistanceByY: 1
@@ -50,8 +54,9 @@ MonoBehaviour:
     spawnChance: 15
     orbCount: 3
   - id: 4
-    maxHealth: 50
-    damage: 25
+    maxHealth: 20
+    shield: 5
+    damage: 15
     speed: 2
     attackDistanceByX: 5
     attackDistanceByY: 5
@@ -59,7 +64,8 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 2
   - id: 5
-    maxHealth: 200
+    maxHealth: 100
+    shield: 0
     damage: 20
     speed: 1
     attackDistanceByX: 5
@@ -70,6 +76,7 @@ MonoBehaviour:
   currentItem:
     id: 1
     maxHealth: 100
+    shield: 0
     damage: 15
     speed: 2.8
     attackDistanceByX: 1

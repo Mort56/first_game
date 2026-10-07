@@ -9,10 +9,10 @@ public class EnemySpawnersController : MonoBehaviour
     [SerializeField] private int minEnemySpawn = 2;
     [SerializeField] private int maxEnemySpawn = 4;
     [SerializeField] private float spawnDuration;
-    [SerializeField] private float timeToIncreaseLevelDifficulty = 60f;
+    [SerializeField] private float timeToIncreaseLevelDifficulty = 20f;
+    [SerializeField] private int _enemySpawnDifficultyModifier = 2;
 
     private WaitForSeconds _timeToChangeDifficulty;
-    private int _enemySpawnDifficultyModifier;
     private List<float> _enemySpawnChances;
     private WaitForSeconds _waitSpawnDuration;
     private EnemyController _currentEnemy;

@@ -20,6 +20,7 @@ public class EnemyController : MonoBehaviour
 
     private void Start()
     {
-        health.ChangeMaxHealth(Data.MaxHealth);
+        health.Increase(TypeOfComponentsChangedByUpgradeCards.Health, Data.MaxHealth);
+        health.Increase(TypeOfComponentsChangedByUpgradeCards.Health, Data.Shield);
     }
 }

@@ -1,101 +1,79 @@
-using UnityEngine.UI;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
-using System;
+using UnityEngine.UI;
 
 public class UpgradeCardVisual : MonoBehaviour
 {
     [SerializeField] private UpgradeCardDatabase upgradeCardDatabase;
     [SerializeField] private List<CardSlotUI> allUpgradeCards;
     [SerializeField] private List<Sprite> rarityBorders;
-    [SerializeField] private float epicChanceModifier = 5;
+    [SerializeField] private float epicChanceModifier = 5f;
     [SerializeField] private int maxCardsCount = 3;
-    private Rarity _currentCardRarity;
-    private float _playerLuck;
-    private List<float> _valuesModifier;
-    private List<UpgradeCard> _currentCards;
 
-    public event EventHandler<UpgradeCardEventArgs> OnClickCard;
+    private readonly List<UpgradeCardEventArgs> _shownCards = new List<UpgradeCardEventArgs>();
 
-    private void Awake()
-    {
-        _valuesModifier = new List<float>();
-        _currentCards = new List<UpgradeCard>();
-    }
+    public event System.EventHandler<UpgradeCardEventArgs> OnClickCard;
 
     private void OnEnable()
     {
         ExperienceBar.onBarFilledUp += ExperienceBar_onBarFilledUp;
     }
 
+    private void OnDisable()
+    {
+        ExperienceBar.onBarFilledUp -= ExperienceBar_onBarFilledUp;
+    }
+
     private void ExperienceBar_onBarFilledUp(object sender, System.EventArgs e)
     {
-        SetRarityBordersForAllCards();
-        SetAllCardVisual();
+        ShowNewCards();
     }
 
-    private void SetAllCardVisual()
+    private void ShowNewCards()
     {
-        var card1 = GetCardAndSetCardVisual(UnityEngine.Random.Range(100, 109), 0);
-        var card2 = GetCardAndSetCardVisual(UnityEngine.Random.Range(100, 109), 1);
-        var card3 = GetCardAndSetCardVisual(UnityEngine.Random.Range(100, 109), 2);
-        if (card1 == card2 || card1 == card3 || card2 == card3)
-            SetAllCardVisual();
-        else
+        _shownCards.Clear();
+
+        var candidates = new List<UpgradeCard>(upgradeCardDatabase.Items);
+        int slotsCount = Mathf.Min(maxCardsCount, allUpgradeCards.Count, candidates.Count);
+
+        for (int i = 0; i < slotsCount; i++)
         {
-            _currentCards.Add(card1);
-            _currentCards.Add(card2);
-            _currentCards.Add(card3);
+
+            int index = Random.Range(0, candidates.Count);
+            UpgradeCard card = candidates[index];
+            candidates.RemoveAt(index);
+
+            Rarity rarity = RollRarity();
+            float finalValue = card.Value * GetModifierByRarity(rarity);
+
+            _shownCards.Add(new UpgradeCardEventArgs(card.Component, finalValue));
+            SetSlotVisual(allUpgradeCards[i], card, rarity, finalValue);
         }
-
     }
 
-    private void Start()
+    private void SetSlotVisual(CardSlotUI slot, UpgradeCard card, Rarity rarity, float finalValue)
     {
-        _playerLuck = Player.Instance.Luck;
+        slot.Description.text = card.Description + $"\n {card.Component} + {finalValue}";
+        slot.icon.sprite = card.Icon;
+        slot.Border.sprite = rarityBorders[(int)rarity];
     }
 
-    private UpgradeCard GetCard(int cardId)
+    private Rarity RollRarity()
     {
-        return (upgradeCardDatabase.Items.FirstOrDefault(card => card.Id == cardId));
+        float luck = Player.Instance.Luck;
+        int roll = Random.Range(0, 100);
+
+        if (roll < luck)
+            return Rarity.legendary;
+        if (roll < luck * epicChanceModifier)
+            return Rarity.epic;
+        return Rarity.common;
     }
 
-    private UpgradeCard GetCardAndSetCardVisual(int cardId, int cardCount)
+    private float GetModifierByRarity(Rarity rarity)
     {
-        var currentCard = GetCard(cardId);
-        SetCardVisual(currentCard, cardCount);
-        return currentCard;
-    }
-
-    private void SetCardVisual(UpgradeCard currentCard, int cardCount)
-    {
-        var _value = currentCard.Value * _valuesModifier[cardCount];
-        allUpgradeCards[cardCount].Description.text = currentCard.Description +
-            $"\n {currentCard.Component} + {_value}";
-        allUpgradeCards[cardCount].Icon.sprite = currentCard.Icon;
-    }
-
-    private Sprite GetRarityForOneCard()
-    {
-        int _rand = UnityEngine.Random.Range(0, 100);
-
-        if (_rand <= _playerLuck)
-            _currentCardRarity = Rarity.legendary;
-        else if (_rand <= _playerLuck * epicChanceModifier)
-            _currentCardRarity = Rarity.epic;
-        else
-            _currentCardRarity = Rarity.common;
-
-        return rarityBorders[(int)_currentCardRarity];
-    }
-
-    private float GetModifierByRarity(Rarity currentRarity)
-    {
-        switch (currentRarity)
+        switch (rarity)
         {
-            case Rarity.common:
-                return 1f;
             case Rarity.epic:
                 return 1.5f;
             case Rarity.legendary:
@@ -105,26 +83,11 @@ public class UpgradeCardVisual : MonoBehaviour
         }
     }
 
-    private void SetRarityBordersForAllCards()
-    {
-        for (int currentCardNumber = 0; currentCardNumber < maxCardsCount; currentCardNumber++)
-        {
-            allUpgradeCards[currentCardNumber].Border.sprite = GetRarityForOneCard();
-            _valuesModifier.Add(GetModifierByRarity(_currentCardRarity));
-        }
-    }
-
     public void OnPlayerClickCard(int cardIndex)
     {
-        var currentCard = _currentCards[cardIndex];
-        _currentCards.Clear();
-        OnClickCard?.Invoke(this, new UpgradeCardEventArgs(currentCard.Component, currentCard.Value * _valuesModifier[cardIndex]));
-        _valuesModifier.Clear();
-    }
-
-    private void OnDisable()
-    {
-        ExperienceBar.onBarFilledUp -= ExperienceBar_onBarFilledUp;
+        UpgradeCardEventArgs chosen = _shownCards[cardIndex];
+        _shownCards.Clear();
+        OnClickCard?.Invoke(this, chosen);
     }
 }
 
@@ -135,10 +98,10 @@ public enum Rarity
     common
 }
 
-[System.Serializable] 
+[System.Serializable]
 public struct CardSlotUI
 {
     public Text Description;
-    public Image Icon;
+    public Image icon;
     public Image Border;
 }

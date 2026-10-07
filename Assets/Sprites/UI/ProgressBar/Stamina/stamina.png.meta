@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 69c03a2fb634be4438adfb111fdca824
+guid: afa59248b493e574b8eeaa44cc8ffcdc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 812987134632559743
-    second: no health bar_0
+      213: -3492256561044341496
+    second: stamina bar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: no health bar_0
+      name: stamina bar_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1
-        width: 128
-        height: 14
+        x: 3
+        y: 3
+        width: 122
+        height: 10
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f748cb6dd7f484b00800000000000000
-      internalID: 812987134632559743
+      spriteID: 80dbc661923098fc0800000000000000
+      internalID: -3492256561044341496
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      no health bar_0: 812987134632559743
+      stamina bar_0: -3492256561044341496
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
