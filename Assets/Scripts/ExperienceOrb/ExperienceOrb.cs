@@ -6,9 +6,8 @@ public class ExperienceOrb : AbstractProjectileMovement
 {
     [SerializeField] private float timeBetweenChaseChecks = 0.5f;
     [SerializeField] private float orbSpawnTime = 2f;
-    [SerializeField] private float maxChaseDistance = 5f;
     [SerializeField] private float durationToSpeedPickUp = 2f;
-
+    [SerializeField] private PlayerStatsController playerStatsSO;
     public static event EventHandler onTakeOrb;
 
     private WaitForSeconds _waitTimeBetweenChaseChecks;
@@ -16,6 +15,7 @@ public class ExperienceOrb : AbstractProjectileMovement
 
     private Coroutine _changeInSpeedCoroutine;
     private float _defaultSpeed;
+    private Transform _target;
 
     private enum OrbState 
     { 
@@ -31,6 +31,7 @@ public class ExperienceOrb : AbstractProjectileMovement
         _waitTimeBetweenChaseChecks = new WaitForSeconds(timeBetweenChaseChecks);
         _waitOrbSpawnTime = new WaitForSeconds(orbSpawnTime);
         _defaultSpeed = speed;
+        _target = PlayerTarget.playerTransform;
     }
 
     public void StartSpawnAnimation()
@@ -65,11 +66,11 @@ public class ExperienceOrb : AbstractProjectileMovement
     {
         while (_state == OrbState.Chasing)
         {
-            GetTargetVector(Player.Instance.transform.position, 0);
+            GetTargetVector(_target.transform.position, 0);
             yield return _waitTimeBetweenChaseChecks;
 
-            float distance = ((Vector2)Player.Instance.transform.position - (Vector2)transform.position).magnitude;
-            if (distance > maxChaseDistance)
+            float distance = ((Vector2)_target.transform.position - (Vector2)transform.position).magnitude;
+            if (distance > playerStatsSO.Get(StatType.Magnetism).value)
             {
                 _state = OrbState.Idle;
                 RestartSpeedChange(true);

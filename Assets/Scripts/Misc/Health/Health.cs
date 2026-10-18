@@ -4,14 +4,16 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private float maxHealth;
-    [SerializeField] private float shield;
+    private float _maxHealth;
+    private float _shield;
     private float _currentHealth;
+    
     private float _deathDuration = 0.15f;
     private WaitForSeconds _waitDeathDuration;
 
-    public float Shield => shield;
-    public float MaxHealth => maxHealth;
+    public float Shield => _shield;
+    public float MaxHealth => _maxHealth;
+
 
     public event EventHandler onHealthUp;
     public event EventHandler onHealthDown;
@@ -20,13 +22,12 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         _waitDeathDuration = new WaitForSeconds(_deathDuration);
-        _currentHealth = maxHealth;
     }
     
     public void TakeDamage(float damage)
     {
-        if (shield <= damage)
-            _currentHealth -= damage - shield;
+        if (_shield <= damage)
+            _currentHealth -= damage - _shield;
         if (_currentHealth < 0)
             _currentHealth = 0;
         onHealthDown?.Invoke(this, EventArgs.Empty);
@@ -40,14 +41,14 @@ public class Health : MonoBehaviour
     public void TakeHealth(float value)
     {
         _currentHealth += value;
-        if (_currentHealth > maxHealth)
-            _currentHealth = maxHealth;
+        if (_currentHealth > _maxHealth)
+            _currentHealth = _maxHealth;
         onHealthUp?.Invoke(this, EventArgs.Empty);
     }
 
     public float GetNormalizedHealth()
     {
-        return _currentHealth / maxHealth;
+        return _currentHealth / _maxHealth;
     }
 
     private IEnumerator DieCoroutine()
@@ -57,18 +58,26 @@ public class Health : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    public void Increase(TypeOfComponentsChangedByUpgradeCards component, float value)
+    public void Increase(StatType component, float value)
     {
         switch (component)
         {
-            case TypeOfComponentsChangedByUpgradeCards.Health:
-                maxHealth += value;
-                _currentHealth = maxHealth;
+            case StatType.Health:
+                _maxHealth += value;
+                _currentHealth = _maxHealth;
                 onHealthUp?.Invoke(this, EventArgs.Empty);
                 break;
-            case TypeOfComponentsChangedByUpgradeCards.Shield:
-                shield += value;
+            case StatType.Shield:
+                _shield += value;
                 break;
         }
+    }
+
+    public void ChangeMaxValue(float health, float shield)
+    {
+        _maxHealth = health;
+        _currentHealth = _maxHealth;
+        _shield = shield;
+        onHealthUp?.Invoke(this, EventArgs.Empty);
     }
 }

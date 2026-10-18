@@ -4,6 +4,7 @@ public class BulletMovement : AbstractProjectileMovement
 {
     private static readonly int DestroyBulletHash = Animator.StringToHash("destroyBullet");
     [SerializeField] private Animator animator;
+    [SerializeField] private Health playerHealth;
 
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
@@ -11,7 +12,7 @@ public class BulletMovement : AbstractProjectileMovement
         if (collision.CompareTag("Player"))
         {
             _direction = Vector2.zero;
-            Player.Instance.PlayerHealth.TakeDamage(_damage);
+            playerHealth.TakeDamage(_damage);
             _isNeedDestroy = true;
         }
         if (_isNeedDestroy)

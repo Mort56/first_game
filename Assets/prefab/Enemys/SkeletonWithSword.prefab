@@ -24,13 +24,14 @@ GameObject:
   - component: {fileID: 7358983554584919272}
   - component: {fileID: 5290837726426855445}
   - component: {fileID: 1114169811383842694}
+  - component: {fileID: 2353808468569769198}
   m_Layer: 8
   m_Name: SkeletonWithSword
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5004806930497272548
 Transform:
   m_ObjectHideFlags: 0
@@ -291,6 +292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   enemyController: {fileID: 1416243166257746344}
+  playerHealth: {fileID: 0}
   attackColliderFlipOffsetX: 0.25
   enemyAttackCollider: {fileID: 4407990323571415291}
 --- !u!114 &1416243166257746344
@@ -338,6 +340,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTakeDamage
   health: {fileID: 6884959690240736280}
+  playerHealth: {fileID: 0}
+  playersStatsSO: {fileID: 0}
 --- !u!114 &6884959690240736280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,7 +354,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea90dc97e392e4840a35d555601fc62d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 0
 --- !u!114 &6366295336466955109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,6 +411,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceDropper
   enemyController: {fileID: 1416243166257746344}
   health: {fileID: 6884959690240736280}
+--- !u!114 &2353808468569769198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5891738852739306987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36051a2d98a5f354b93b4c4812ea2fc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyComplexity
+  enemyHealth: {fileID: 6884959690240736280}
+  enemyMovement: {fileID: 6267954788552713616}
+  abstractEnemyAttack: {fileID: 2747501116085938533}
+  timeToComplexityUp: 10
+  shieldModifier: 0.02
+  healthModifier: 0.01
+  speedModifier: 0.01
+  damagedModifier: 0.02
 --- !u!1001 &824631600306593057
 PrefabInstance:
   m_ObjectHideFlags: 0

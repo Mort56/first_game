@@ -194,3 +194,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletMovement
   speed: 10
   animator: {fileID: 1187985376347911719}
+  playerHealth: {fileID: 0}

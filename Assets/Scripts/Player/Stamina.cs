@@ -4,26 +4,32 @@ using UnityEngine;
 
 public class Stamina : MonoBehaviour
 {
-    [SerializeField] private float maxStamina;
-    [SerializeField] private float currentStamina;
     [SerializeField] private float changeValue;
     [SerializeField] private float filledUpDuration;
+    [SerializeField] private PlayerStatsController playerStatsSO;
+    
+    private Stat _maxStamina;
+    private float _currentStamina;
+    
     private bool _isCanRun = true;
     private bool _isRun = false;
-    public float MaxStamina => maxStamina;
 
     public event EventHandler onFilledChange;
 
-    public float GetNormalized()
+    private void Awake()
     {
-        return currentStamina / maxStamina;
+        _maxStamina = playerStatsSO.Get(StatType.Stamina);
     }
 
-    public void Increase(float value)
+    private void Start()
     {
-        maxStamina += value;
-        currentStamina = maxStamina;
-        onFilledChange?.Invoke(this, EventArgs.Empty);
+        _currentStamina = _maxStamina.value;
+        onFilledChange?.Invoke(this, new EventArgs());
+    }
+
+    public float GetNormalized()
+    {
+        return _currentStamina / _maxStamina.value;
     }
 
     private void Update()
@@ -45,15 +51,14 @@ public class Stamina : MonoBehaviour
         var progress = 1f;
         while (progress > 0.01f)
         {
-            progress = Mathf.Clamp01(currentStamina / maxStamina);
-            currentStamina -= changeValue;
+            progress = Mathf.Clamp01(_currentStamina / _maxStamina.value);
+            _currentStamina -= changeValue;
             onFilledChange?.Invoke(this, EventArgs.Empty);
             yield return null;
         }
-        currentStamina = 0f;
+        _currentStamina = 0f;
         onFilledChange?.Invoke(this, EventArgs.Empty);
         StartCoroutine(FillStaminaCoroutine());
-        yield return null;
     }
 
     public bool IsRun => _isRun;
@@ -61,17 +66,17 @@ public class Stamina : MonoBehaviour
     private IEnumerator FillStaminaCoroutine()
     {
         _isRun = false;
-        var progress = Mathf.Clamp01(currentStamina / maxStamina);
+        var progress = Mathf.Clamp01(_currentStamina / _maxStamina.value);
         var elapsed = progress * filledUpDuration;
         while (progress < 0.99f)
         {
             progress = Mathf.Clamp01(elapsed / filledUpDuration);
             elapsed += Time.deltaTime;
-            currentStamina = maxStamina * progress;
+            _currentStamina = _maxStamina.value * progress;
             onFilledChange?.Invoke(this, EventArgs.Empty);
             yield return null;
         }
-        currentStamina = maxStamina;
+        _currentStamina = _maxStamina.value;
         onFilledChange?.Invoke(this, EventArgs.Empty);
         _isCanRun = true;
         yield return null;

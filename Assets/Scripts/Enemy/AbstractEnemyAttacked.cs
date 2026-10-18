@@ -3,6 +3,7 @@ using UnityEngine;
 public abstract class AbstractEnemyAttack : MonoBehaviour
 {
     [SerializeField] protected EnemyController enemyController;
+    [SerializeField] protected Health playerHealth;
     protected float damage;
     protected float contactDamage;
 
@@ -20,13 +21,13 @@ public abstract class AbstractEnemyAttack : MonoBehaviour
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
-            Player.Instance.PlayerHealth.TakeDamage(damage);
+            playerHealth.TakeDamage(damage);
     }
 
     protected void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
-            Player.Instance.PlayerHealth.TakeDamage(contactDamage);
+            playerHealth.TakeDamage(contactDamage);
     }
 
     public void Increase(float value)

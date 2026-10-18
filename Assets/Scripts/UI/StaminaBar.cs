@@ -1,25 +1,22 @@
-using UnityEngine;
-
 public class PlayerStamina : AbstractGenericProgressBar<Stamina>
 {
-    [SerializeField] private Stamina stamina;
+    private void OnEnable()
+    {
+        targetObject.onFilledChange += Stamina_onFilledUp;
+    }
 
     private void Start()
     {
-        targetNormalized = stamina.GetNormalized();
-    }
-    private void OnEnable()
-    {
-        stamina.onFilledChange += Stamina_onFilledUp;
+        targetNormalized = targetObject.GetNormalized();
     }
 
     private void Stamina_onFilledUp(object sender, System.EventArgs e)
     {
-        targetNormalized = stamina.GetNormalized();
+        targetNormalized = targetObject.GetNormalized();
     }
 
     private void OnDisable()
     {
-        stamina.onFilledChange -= Stamina_onFilledUp;
+        targetObject.onFilledChange -= Stamina_onFilledUp;
     }
 }

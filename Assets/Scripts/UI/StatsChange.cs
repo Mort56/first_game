@@ -6,15 +6,28 @@ public class StatsChange : MonoBehaviour
 {
     [SerializeField] private List<StatDisplayEntry> allStats;
     [SerializeField] private UpgradeCardVisual upgradeCardVisual;
+    [SerializeField] private PlayerStatsController playerStatsSO;
+    private Dictionary<StatType, float> stats = new Dictionary<StatType, float>();
+
+    private void Start()
+    {
+        stats.Add(StatType.Health, playerStatsSO.Get(StatType.Health).value);
+        stats.Add(StatType.Luck, playerStatsSO.Get(StatType.Luck).value);
+        stats.Add(StatType.Magnetism, playerStatsSO.Get(StatType.Magnetism).value);
+        stats.Add(StatType.Stamina, playerStatsSO.Get(StatType.Stamina).value);
+        stats.Add(StatType.Vampirism, playerStatsSO.Get(StatType.Vampirism).value);
+        stats.Add(StatType.AttackCooldown, playerStatsSO.Get(StatType.AttackCooldown).value);
+        stats.Add(StatType.Count, playerStatsSO.Get(StatType.Count).value);
+        stats.Add(StatType.Damage, playerStatsSO.Get(StatType.Damage).value);
+        stats.Add(StatType.Scale, playerStatsSO.Get(StatType.Scale).value);
+        stats.Add(StatType.Shield, playerStatsSO.Get(StatType.Shield).value);
+        stats.Add(StatType.Speed, playerStatsSO.Get(StatType.Speed).value);
+        InitialStatSetup();
+    }
 
     private void OnEnable()
     {
         upgradeCardVisual.OnClickCard += UpgradeCardVisual_OnClickCard;
-    }
-
-    private void Start()
-    {
-        InitialStatSetup();
     }
 
     private void UpgradeCardVisual_OnClickCard(object sender, UpgradeCardEventArgs eventArgs)
@@ -27,7 +40,7 @@ public class StatsChange : MonoBehaviour
         upgradeCardVisual.OnClickCard -= UpgradeCardVisual_OnClickCard;
     }
 
-    private void ChangeStatsValue(TypeOfComponentsChangedByUpgradeCards component, float value)
+    private void ChangeStatsValue(StatType component, float value)
     {
         int index = allStats.FindIndex(s => s.CardType == component);
         var entry = allStats[index];
@@ -42,48 +55,7 @@ public class StatsChange : MonoBehaviour
         {
             var entry = allStats[i];
 
-            switch (entry.CardType)
-            {
-                case TypeOfComponentsChangedByUpgradeCards.Health:
-                    entry.Value = Player.Instance.PlayerHealth.MaxHealth;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Stamina:
-                    entry.Value = Player.Instance.PlayerStamina.MaxStamina;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Speed:
-                    entry.Value = Player.Instance.Speed;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Shield:
-                    entry.Value = Player.Instance.PlayerHealth.Shield;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Vampirism:
-                    entry.Value = Player.Instance.Vampirism;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Luck:
-                    entry.Value = Player.Instance.Luck;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.AttackCooldown:
-                    entry.Value = Player.Instance.ActiveWeapon.AttackCooldown;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Count:
-                    entry.Value = Player.Instance.ActiveWeapon.AttackCount;
-                    break;
-
-                case TypeOfComponentsChangedByUpgradeCards.Damage:
-                    entry.Value = Player.Instance.Damage;
-                    break;
-
-                default:
-                    entry.Value = 0;
-                    break;
-            }
+            entry.Value = stats[entry.CardType];
 
             entry.TextDisplay.text = "" + entry.Value;
             allStats[i] = entry;
@@ -94,7 +66,7 @@ public class StatsChange : MonoBehaviour
 [System.Serializable]
 public struct StatDisplayEntry
 {
-    public TypeOfComponentsChangedByUpgradeCards CardType;
+    public StatType CardType;
     public Text TextDisplay;
     public float Value;
     public Image Icon;

@@ -2,10 +2,10 @@ using System;
 
 public class UpgradeCardEventArgs : EventArgs
 {
-    public TypeOfComponentsChangedByUpgradeCards Component {  get; }
+    public StatType Component {  get; }
     public float Value {  get; }
 
-    public UpgradeCardEventArgs(TypeOfComponentsChangedByUpgradeCards component, float value)
+    public UpgradeCardEventArgs(StatType component, float value)
     {
         Component = component;
         Value = value;

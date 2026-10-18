@@ -36,7 +36,7 @@ public class SpearController : MonoBehaviour
     private IEnumerator SpearAttackCoroutine(int spearNumber)
     {
         var spear = SpearSpawner.Instance.GetItem();
-        spear.transform.position = Player.Instance.transform.position;
+        spear.transform.position = PlayerTarget.playerTransform.position;
         var attackTime = 5f;
         TargetDirectionSearchResult(spearNumber);
         _direction = spear.GetComponent<SpearMovement>().Direction;

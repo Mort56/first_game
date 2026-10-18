@@ -3,6 +3,7 @@ using UnityEngine;
 public class SpearMovement : AbstractProjectileMovement
 {
     [SerializeField] private SpearController spearController;
+    [SerializeField] private PlayerStatsController playerStatsSO;
     public Vector2 Direction => _direction;
 
     protected override void FixedUpdate() { }
@@ -19,6 +20,6 @@ public class SpearMovement : AbstractProjectileMovement
 
     private void SpearController_onAttack(object sender, System.EventArgs e)
     {
-        GetTargetVector(spearController.TargetDirection, Player.Instance.Damage);
+        GetTargetVector(spearController.TargetDirection, playerStatsSO.Get(StatType.Damage).value);
     }
 }

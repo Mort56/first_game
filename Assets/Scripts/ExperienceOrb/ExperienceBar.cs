@@ -4,14 +4,13 @@ public class ExperienceBar : AbstractGenericProgressBar<ExperienceManager>
 {
     public static event EventHandler onBarFilledUp;
 
-    private void Start()
-    {
-        targetNormalized = targetObject.GetNormalized();
-    }
-
     private void OnEnable()
     {
         ExperienceOrb.onTakeOrb += ChangeExperienceBarValue;
+    }
+    private void Start()
+    {
+        targetNormalized = targetObject.GetNormalized();
     }
 
     private void ChangeExperienceBarValue(object sender, System.EventArgs e)

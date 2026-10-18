@@ -2,11 +2,16 @@ using UnityEngine;
 
 public class WeaponController : MonoBehaviour
 {
-    [SerializeField] private float attackCount = 1;
-    [SerializeField] private float attackCooldown = 2f;
+    [SerializeField] PlayerStatsController playerStatsSO;
     private float _angle;
-    public float AttackCount => attackCount;
-    public float AttackCooldown => attackCooldown;
+    public Weapon Data { get; private set; }
+    
+    private void Start()
+    {
+        Data = GameManager.currentWeapon;
+        if (Data != null)
+            playerStatsSO.WeaponInitial(Data);
+    }
 
     public void ChangeTransform(Vector2 playerLastDirection)
     {
@@ -14,16 +19,4 @@ public class WeaponController : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, _angle);
     }
 
-    public void Increase(TypeOfComponentsChangedByUpgradeCards component, float value)
-    {
-        switch (component)
-        {
-            case TypeOfComponentsChangedByUpgradeCards.AttackCooldown:
-                attackCooldown = value; 
-                break;
-            case TypeOfComponentsChangedByUpgradeCards.Count:
-                attackCount = value; 
-                break;
-        }
-    }
 }

@@ -23,13 +23,14 @@ GameObject:
   - component: {fileID: 5134653712953379426}
   - component: {fileID: 1631731676012917586}
   - component: {fileID: 3401961024829046747}
+  - component: {fileID: 6904444446407684115}
   m_Layer: 8
   m_Name: Ghost
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4205974668692098653
 Transform:
   m_ObjectHideFlags: 0
@@ -267,6 +268,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTakeDamage
   health: {fileID: 3608699938415791509}
+  playerHealth: {fileID: 0}
+  playersStatsSO: {fileID: 0}
 --- !u!114 &3608699938415791509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -279,7 +282,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea90dc97e392e4840a35d555601fc62d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 0
 --- !u!114 &3645306709035529758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309,6 +311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LongRangeEnemyAttack
   enemyController: {fileID: 2904011100994080313}
+  playerHealth: {fileID: 0}
 --- !u!114 &5134653712953379426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -350,6 +353,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceDropper
   enemyController: {fileID: 2904011100994080313}
   health: {fileID: 3608699938415791509}
+--- !u!114 &6904444446407684115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6836189273130148450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36051a2d98a5f354b93b4c4812ea2fc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyComplexity
+  enemyHealth: {fileID: 3608699938415791509}
+  enemyMovement: {fileID: 8538981666412711227}
+  abstractEnemyAttack: {fileID: 8996199099667735812}
+  timeToComplexityUp: 10
+  shieldModifier: 0.02
+  healthModifier: 0.01
+  speedModifier: 0.01
+  damagedModifier: 0.02
 --- !u!1001 &1194097871556919413
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] SpriteRenderer spriteRenderer;
     [SerializeField] Animator animator;
 
+    private Transform _target;
     private const float AttackRangeTolerance = 0.15f;
     private EnemyState _state;
     private float _speed;
@@ -21,6 +22,11 @@ public class EnemyMovement : MonoBehaviour
     private bool _isAttacking = false;
 
     public float Speed => _speed;
+
+    private void Awake()
+    {
+        _target = PlayerTarget.playerTransform;
+    }
 
     private void Start()
     {
@@ -72,8 +78,8 @@ public class EnemyMovement : MonoBehaviour
 
     private bool IsCanAttack()
     {
-        float deltaX = Mathf.Abs(Player.Instance.transform.position.x - transform.position.x);
-        float deltaY = Mathf.Abs(Player.Instance.transform.position.y - transform.position.y);
+        float deltaX = Mathf.Abs(_target.transform.position.x - transform.position.x);
+        float deltaY = Mathf.Abs(_target.transform.position.y - transform.position.y);
 
         bool xInRange = deltaX < Mathf.Abs(_minimumXDistanceForAttack) + AttackRangeTolerance;
         bool yInRange = deltaY < Mathf.Abs(_minimumYDistanceForAttack) + AttackRangeTolerance;
@@ -101,8 +107,8 @@ public class EnemyMovement : MonoBehaviour
 
     private Vector3 GetPositionForChase()
     {
-        Vector3 position = Player.Instance.transform.position;
-        bool playerIsToTheRight = Player.Instance.transform.position.x > transform.position.x;
+        Vector3 position = _target.transform.position;
+        bool playerIsToTheRight = _target.transform.position.x > transform.position.x;
 
         if (playerIsToTheRight)
             position.x -= enemyController.Data.AttackDistanceByX;
@@ -112,8 +118,8 @@ public class EnemyMovement : MonoBehaviour
         position.y += enemyController.Data.AttackDistanceByY;
 
         const float attackRangeSafetyMargin = 0.9f;
-        Vector3 offsetFromPlayer = position - Player.Instance.transform.position;
-        position = Player.Instance.transform.position + offsetFromPlayer * attackRangeSafetyMargin;
+        Vector3 offsetFromPlayer = position - _target.transform.position;
+        position = _target.transform.position + offsetFromPlayer * attackRangeSafetyMargin;
 
         return position;
     }

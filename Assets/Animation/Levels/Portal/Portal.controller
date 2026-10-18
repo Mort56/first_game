@@ -34,7 +34,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: StartGame
+    m_ConditionEvent: isActivated
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 3636594191316560989}
@@ -59,7 +59,7 @@ AnimatorController:
   m_Name: Portal
   serializedVersion: 6
   m_AnimatorParameters:
-  - m_Name: StartGame
+  - m_Name: isActivated
     m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0

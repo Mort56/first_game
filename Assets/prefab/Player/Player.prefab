@@ -938,6 +938,7 @@ MonoBehaviour:
     Value: 0
     Icon: {fileID: 1377239151631442896}
   upgradeCardVisual: {fileID: 3246489653495752260}
+  playerStatsSO: {fileID: 603307591076750152}
 --- !u!1 &1297155510696621843
 GameObject:
   m_ObjectHideFlags: 0
@@ -1906,6 +1907,8 @@ GameObject:
   - component: {fileID: 8353067635348415743}
   - component: {fileID: 2031595636733268121}
   - component: {fileID: 6109391833958255923}
+  - component: {fileID: 603307591076750152}
+  - component: {fileID: 5407793149886490965}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2017,17 +2020,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85145444ad21849498b73eccad6f34f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  defaultSpeed: 5
+  playerStatsSO: {fileID: 603307591076750152}
+  activeWeapon: {fileID: 8059524700862578365}
   speedMultiplier: 1.4
   animator: {fileID: 1389531856229752305}
-  rb: {fileID: 5312754946684565935}
-  healthBar: {fileID: 7731040953528997538}
-  activeWeapon: {fileID: 8690074299267149699}
-  health: {fileID: 6992081120209022659}
-  damage: 25
-  luck: 5
+  playerHealth: {fileID: 6992081120209022659}
   stamina: {fileID: 6109391833958255923}
-  vampirism: 0
+  rb: {fileID: 5312754946684565935}
 --- !u!114 &6992081120209022659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2040,8 +2039,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea90dc97e392e4840a35d555601fc62d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
-  shield: 0
 --- !u!114 &8587007819676921756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2070,12 +2067,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 670ebbca2b1a7744b860cc66dbaa385c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTakeExperience
-  radius: 3
+  radius: 0
   hpChangeValue: 0
   targetLayer:
     serializedVersion: 2
     m_Bits: 128
   targetsNumber: 100
+  playerStatsSO: {fileID: 603307591076750152}
   timeBetweenExperienceCollections: 0.25
 --- !u!114 &2031595636733268121
 MonoBehaviour:
@@ -2103,10 +2101,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a98e66d5a03cbb45b181dc5c2a792c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stamina
-  stamina: 10
-  duration: 4
-  isRun: 0
-  isCanRun: 1
+  changeValue: 0.1
+  filledUpDuration: 4
+  playerStatsSO: {fileID: 603307591076750152}
+--- !u!114 &603307591076750152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2244445103889660810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 452bb6c7085a1ab4e93bb476b89870f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsController
+  playerStatsSO: {fileID: 11400000, guid: c5ec449e049d175438b17925c15cfc06, type: 2}
+  upgradeCardVisual: {fileID: 3246489653495752260}
+--- !u!114 &5407793149886490965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2244445103889660810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09bdd7a109b8ce4d91e59b39127831b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTarget
 --- !u!1 &2259800740390143759
 GameObject:
   m_ObjectHideFlags: 0
@@ -2143,7 +2166,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 225, y: -608.3333}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8261471783687709556
@@ -2251,7 +2274,7 @@ GameObject:
   - component: {fileID: 1530835319468126228}
   - component: {fileID: 4205168836814778722}
   - component: {fileID: 1389531856229752305}
-  - component: {fileID: 3390342008395835823}
+  - component: {fileID: 7564754878949101554}
   m_Layer: 0
   m_Name: PlayerAnimation
   m_TagString: Untagged
@@ -2355,7 +2378,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3390342008395835823
+--- !u!114 &7564754878949101554
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2825,7 +2848,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 225, y: -175}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8666956474929294028
@@ -4556,7 +4579,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5052584919895132260}
-  - component: {fileID: 8690074299267149699}
+  - component: {fileID: 8059524700862578365}
   m_Layer: 0
   m_Name: Weapons
   m_TagString: Weapon
@@ -4578,10 +4601,9 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6164558702655705287}
-  - {fileID: 2358552284633320003}
   m_Father: {fileID: 8404963132264010018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8690074299267149699
+--- !u!114 &8059524700862578365
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4593,8 +4615,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dca3b07acb060264eb09573bcb283042, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponController
-  attackCount: 1
-  attackCooldown: 2
 --- !u!1 &7121106603050062104
 GameObject:
   m_ObjectHideFlags: 0
@@ -5882,7 +5902,6 @@ GameObject:
   - component: {fileID: 6552471071146799783}
   - component: {fileID: 8196813228547691436}
   - component: {fileID: 3246489653495752260}
-  - component: {fileID: 7710339520418739779}
   m_Layer: 5
   m_Name: UpgradeCardPanel
   m_TagString: Untagged
@@ -5945,21 +5964,9 @@ MonoBehaviour:
   - {fileID: 970384203861119329, guid: 9be48b5c54ccfaa47acc6d9868692712, type: 3}
   - {fileID: 5865207886124352288, guid: e65272973fe48eb469aeb4c1fdd62a6c, type: 3}
   - {fileID: 4704968604428145782, guid: 009843ae5b28cd345a079a89753e0240, type: 3}
+  playerStatsSO: {fileID: 603307591076750152}
   epicChanceModifier: 5
   maxCardsCount: 3
---- !u!114 &7710339520418739779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7895676082739655938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4b6419f186763fe4a8abbe9495204b91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeApplier
-  upgradeCardVisual: {fileID: 3246489653495752260}
 --- !u!1 &8210939520951587671
 GameObject:
   m_ObjectHideFlags: 0
@@ -6285,7 +6292,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 225, y: -391.66666}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2738891720644921898
@@ -6750,7 +6757,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::swordanimation
   animator: {fileID: 940852489278389524}
-  attackCooldown: 1
+  attackCooldown: 2
 --- !u!114 &1278612758705272273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6764,51 +6771,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderActivation
   attackCollider: {fileID: 6878270510268432945}
---- !u!1 &9039707403149472183
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2358552284633320003}
-  - component: {fileID: 7186429525361830554}
-  m_Layer: 0
-  m_Name: SpearController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2358552284633320003
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9039707403149472183}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5052584919895132260}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7186429525361830554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9039707403149472183}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccdf71cf933222c4489ad8600bc18b20, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpearController
-  spearFindTargetsEnemy: {fileID: 0}
 --- !u!1 &9125485045259100973
 GameObject:
   m_ObjectHideFlags: 0
@@ -6868,6 +6830,10 @@ PrefabInstance:
     - target: {fileID: 5595461235688278832, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
       propertyPath: m_Name
       value: ExperienceBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595461235688278832, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6024249923631447717, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
       propertyPath: m_Name
@@ -7066,6 +7032,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HealthBar
       objectReference: {fileID: 0}
+    - target: {fileID: 5595461235688278832, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6368750806447544518, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
       propertyPath: changeSpeed
       value: 0.33
@@ -7196,17 +7166,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8440730741316798856, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
   m_PrefabInstance: {fileID: 3686325852059864676}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7731040953528997538 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6368750806447544518, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
-  m_PrefabInstance: {fileID: 3686325852059864676}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32dc26044e8114e439b981414bd403c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
 --- !u!114 &8246465119087149006 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4708831724694974890, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
@@ -7237,6 +7196,10 @@ PrefabInstance:
     - target: {fileID: 5595461235688278832, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
       propertyPath: m_Name
       value: StaminaBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595461235688278832, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6024249923631447717, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
       propertyPath: m_Name
@@ -7385,7 +7348,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6024249923631447717, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5470662125882382796}
+      addedObject: {fileID: 8265993935264585408}
   m_SourcePrefab: {fileID: 100100000, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
 --- !u!224 &5573875541134384176 stripped
 RectTransform:
@@ -7397,7 +7360,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6024249923631447717, guid: 3556c9ef7e38ec34cad0f5ae71b402fe, type: 3}
   m_PrefabInstance: {fileID: 4069316339446437304}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5470662125882382796
+--- !u!114 &8265993935264585408
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

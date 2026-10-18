@@ -28,8 +28,8 @@ public class EnemyComplexity : MonoBehaviour
     {
         while (true)
         {
-            enemyHealth.Increase(TypeOfComponentsChangedByUpgradeCards.Health, MathF.Round(enemyHealth.MaxHealth * healthModifier, 2));
-            enemyHealth.Increase(TypeOfComponentsChangedByUpgradeCards.Shield, MathF.Round(enemyHealth.Shield * shieldModifier, 2));
+            enemyHealth.Increase(StatType.Health, MathF.Round(enemyHealth.MaxHealth * healthModifier, 2));
+            enemyHealth.Increase(StatType.Shield, MathF.Round(enemyHealth.Shield * shieldModifier, 2));
             enemyMovement.Increase(MathF.Round(enemyMovement.Speed * speedModifier, 2));
             abstractEnemyAttack.Increase(MathF.Round(abstractEnemyAttack.Damage * damagedModifier, 2));
             yield return _timeToComplexityUp;

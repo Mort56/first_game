@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDatabase
   items:
   - id: 0
+    name: poisonousSlime
     maxHealth: 45
     shield: 5
     damage: 15
@@ -24,6 +25,7 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 2
   - id: 1
+    name: Slime
     maxHealth: 45
     shield: 5
     damage: 15
@@ -34,7 +36,8 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 2
   - id: 2
-    maxHealth: 25
+    name: Skeleton
+    maxHealth: 20
     shield: 0
     damage: 10
     speed: 6
@@ -44,6 +47,7 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 1
   - id: 3
+    name: MegaSkeleton
     maxHealth: 75
     shield: 25
     damage: 30
@@ -54,6 +58,7 @@ MonoBehaviour:
     spawnChance: 15
     orbCount: 3
   - id: 4
+    name: Ghost
     maxHealth: 20
     shield: 5
     damage: 15
@@ -64,6 +69,7 @@ MonoBehaviour:
     spawnChance: 20
     orbCount: 2
   - id: 5
+    name: Witch
     maxHealth: 100
     shield: 0
     damage: 20
@@ -75,6 +81,7 @@ MonoBehaviour:
     orbCount: 5
   currentItem:
     id: 1
+    name: 
     maxHealth: 100
     shield: 0
     damage: 15

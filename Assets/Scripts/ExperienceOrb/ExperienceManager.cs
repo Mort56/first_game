@@ -24,6 +24,11 @@ public class ExperienceManager : MonoBehaviour
         ExperienceBar.onBarFilledUp += ExperienceBar_onBarFilledUp;
     }
 
+    private void Start()
+    {
+        _currentExperience = 0;
+    }
+
     private void ExperienceBar_onBarFilledUp(object sender, EventArgs e)
     {
         _currentExperience -= experienceRequiredForUpgrade;

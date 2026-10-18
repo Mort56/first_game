@@ -7,6 +7,7 @@ public class UpgradeCardVisual : MonoBehaviour
     [SerializeField] private UpgradeCardDatabase upgradeCardDatabase;
     [SerializeField] private List<CardSlotUI> allUpgradeCards;
     [SerializeField] private List<Sprite> rarityBorders;
+    [SerializeField] private PlayerStatsController playerStatsSO;
     [SerializeField] private float epicChanceModifier = 5f;
     [SerializeField] private int maxCardsCount = 3;
 
@@ -60,23 +61,23 @@ public class UpgradeCardVisual : MonoBehaviour
 
     private Rarity RollRarity()
     {
-        float luck = Player.Instance.Luck;
+        float luck = playerStatsSO.Get(StatType.Luck).value;
         int roll = Random.Range(0, 100);
 
         if (roll < luck)
-            return Rarity.legendary;
+            return Rarity.Legendary;
         if (roll < luck * epicChanceModifier)
-            return Rarity.epic;
-        return Rarity.common;
+            return Rarity.Epic;
+        return Rarity.Common;
     }
 
     private float GetModifierByRarity(Rarity rarity)
     {
         switch (rarity)
         {
-            case Rarity.epic:
+            case Rarity.Epic:
                 return 1.5f;
-            case Rarity.legendary:
+            case Rarity.Legendary:
                 return 2f;
             default:
                 return 1f;
@@ -93,9 +94,9 @@ public class UpgradeCardVisual : MonoBehaviour
 
 public enum Rarity
 {
-    legendary,
-    epic,
-    common
+    Legendary,
+    Epic,
+    Common
 }
 
 [System.Serializable]
