@@ -1,6 +1,4 @@
-using UnityEngine;
-
-public class SpearSpawner : GenericItemPoolManager<SpearFindTargetsEnemy>
+public class SpearSpawner : GenericItemPoolManager<SpearMovement>
 {
     public static SpearSpawner Instance;
 

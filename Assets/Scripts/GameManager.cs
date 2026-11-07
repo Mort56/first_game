@@ -2,10 +2,21 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public static Weapon? currentWeapon { get; private set; }
+    [SerializeField] WeaponDatabase weaponDatabase;
+    [SerializeField] PlayerStatsController playerStatsSO;
+    public static GameManager Instance;
 
-    public static void Initial(Weapon weapon)
+    private void Awake()
+    {
+        Instance = this;
+        Initial(weaponDatabase.GetWeaponById(0));
+    }
+
+    public Weapon currentWeapon { get; private set; }
+
+    public void Initial(Weapon weapon)
     {
         currentWeapon = weapon;
+        playerStatsSO.WeaponInitial(weapon);
     }
 }

@@ -49,7 +49,7 @@ MonoBehaviour:
   - id: 3
     name: MegaSkeleton
     maxHealth: 75
-    shield: 25
+    shield: 15
     damage: 30
     speed: 2
     attackDistanceByX: 1.5

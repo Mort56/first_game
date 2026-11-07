@@ -7,7 +7,7 @@ public class Stamina : MonoBehaviour
     [SerializeField] private float changeValue;
     [SerializeField] private float filledUpDuration;
     [SerializeField] private PlayerStatsController playerStatsSO;
-    
+
     private Stat _maxStamina;
     private float _currentStamina;
     

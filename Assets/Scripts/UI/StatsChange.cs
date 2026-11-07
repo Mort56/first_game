@@ -7,9 +7,10 @@ public class StatsChange : MonoBehaviour
     [SerializeField] private List<StatDisplayEntry> allStats;
     [SerializeField] private UpgradeCardVisual upgradeCardVisual;
     [SerializeField] private PlayerStatsController playerStatsSO;
+    [SerializeField] private WeaponController weaponController;
     private Dictionary<StatType, float> stats = new Dictionary<StatType, float>();
 
-    private void Start()
+    private void Awake()
     {
         stats.Add(StatType.Health, playerStatsSO.Get(StatType.Health).value);
         stats.Add(StatType.Luck, playerStatsSO.Get(StatType.Luck).value);
@@ -28,6 +29,16 @@ public class StatsChange : MonoBehaviour
     private void OnEnable()
     {
         upgradeCardVisual.OnClickCard += UpgradeCardVisual_OnClickCard;
+        weaponController.onStatsChanged += WeaponController_onStatsChanged;
+    }
+
+    private void WeaponController_onStatsChanged(Weapon weapon)
+    {
+        stats[StatType.AttackCooldown] = playerStatsSO.Get(StatType.AttackCooldown).value;
+        stats[StatType.Count] = playerStatsSO.Get(StatType.Count).value;
+        stats[StatType.Damage] = playerStatsSO.Get(StatType.Damage).value;
+        stats[StatType.Scale] = playerStatsSO.Get(StatType.Scale).value;
+        InitialStatSetup();
     }
 
     private void UpgradeCardVisual_OnClickCard(object sender, UpgradeCardEventArgs eventArgs)

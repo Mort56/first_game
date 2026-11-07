@@ -22,6 +22,8 @@ public class Player : MonoBehaviour
     private Vector2 _lastDirection;
     private Vector2 _movement;
     private float _speed;
+    public Vector2 LastDirection => _lastDirection;
+
 
     private void Awake()
     {
@@ -63,7 +65,6 @@ public class Player : MonoBehaviour
         if (_movement.sqrMagnitude > 0f)
         {
             _lastDirection = _movement.normalized;
-            activeWeapon.ChangeTransform(_lastDirection);
         }
 
         if (Input.anyKeyDown && !_canMove)

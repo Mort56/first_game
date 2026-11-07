@@ -46,6 +46,7 @@ public class PlayerStatsController : MonoBehaviour
         _stats[StatType.AttackCooldown].Set(weapon.Cooldown);
         _stats[StatType.Damage].Set(weapon.Damage);
         _stats[StatType.Count].Set(weapon.Count);
+
     }
 
     private void Apply(StatType type, float amount)

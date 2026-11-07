@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class WeaponSelector : MonoBehaviour
@@ -6,7 +5,6 @@ public class WeaponSelector : MonoBehaviour
     [SerializeField] private WeaponDatabase weaponDatabase;
     [SerializeField] private WeaponType weaponType;
     [SerializeField] private AbstractInteractable interactableObject;
-
 
     private void OnEnable()
     {
@@ -18,7 +16,7 @@ public class WeaponSelector : MonoBehaviour
         if (e.type == TypeOfInteractableObject.WeaponStand && e.interactableObject == interactableObject)
         {
             Weapon weapon = weaponDatabase.GetWeaponById((int)weaponType);
-            GameManager.Initial(weapon);
+            GameManager.Instance.Initial(weapon);
         }
     }
 

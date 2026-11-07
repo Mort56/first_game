@@ -1,25 +1,31 @@
-using UnityEngine;
+using System.Collections;
 
 public class SpearMovement : AbstractProjectileMovement
 {
-    [SerializeField] private SpearController spearController;
-    [SerializeField] private PlayerStatsController playerStatsSO;
-    public Vector2 Direction => _direction;
-
-    protected override void FixedUpdate() { }
-
-    private void OnEnable()
+    private float _angle;
+    private float _rotationValue = 12f;
+    public void TurnsStart()
     {
-        spearController.onAttack += SpearController_onAttack;
+        StartCoroutine(TurnsCoroutine());
     }
 
-    private void OnDisable()
+    private IEnumerator TurnsCoroutine()
     {
-        spearController.onAttack -= SpearController_onAttack;
+        while (true) 
+        {
+            _angle = _angle >= 360 ? 0 : _angle;
+            transform.rotation = UnityEngine.Quaternion.Euler(0, 0, _angle);
+            _angle += _rotationValue;
+            yield return null;
+        }
     }
 
-    private void SpearController_onAttack(object sender, System.EventArgs e)
+    protected override void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
-        GetTargetVector(spearController.TargetDirection, playerStatsSO.Get(StatType.Damage).value);
+        if (collision.CompareTag("Wall"))
+        {
+            StopAllCoroutines();
+            SpearSpawner.Instance.ReturnItem(this);
+        }
     }
 }
