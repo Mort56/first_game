@@ -9,7 +9,7 @@ public class BulletMovement : AbstractProjectileMovement
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
         base.OnTriggerEnter2D(collision);
-        if (collision.CompareTag("Player"))
+        if (collision.CompareTag(Tags.player))
         {
             _direction = Vector2.zero;
             playerHealth.TakeDamage(_damage);

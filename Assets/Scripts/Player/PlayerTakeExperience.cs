@@ -38,8 +38,10 @@ public class PlayerTakeExperience : AbstractFindByRadius
         {
             EffectToTargetInRadius();
             for (var i = 0; i < numberOfTargetsFound; i++)
+            {
                 if (objects[i].TryGetComponent<ExperienceOrb>(out var orb))
                     orb.ChasingPlayer();
+            }    
             yield return _waitTimeBetweenExperienceCollections;
         }
     }

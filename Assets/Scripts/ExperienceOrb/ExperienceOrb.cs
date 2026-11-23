@@ -107,10 +107,14 @@ public class ExperienceOrb : AbstractProjectileMovement
 
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
+        if (collision.CompareTag(Tags.player))
         {
             _direction = Vector2.zero;
             _isNeedDestroy = true;
+        }
+        else if (collision.CompareTag(Tags.wall))
+        {
+            _direction = Vector2.zero;
         }
         else
             _isNeedDestroy = false;

@@ -8,10 +8,21 @@ public class GameInfo : MonoBehaviour
     [SerializeField] private Text fps;
     [SerializeField] private Text murders;
     [SerializeField] private float fpsCooldown = 0.2f;
-    private float _numberOfMurders;
-    public static GameInfo instance;
+
+    public int Minutes => _minutes;
+    public int Seconds => _seconds;
+    public int Milliseconds => _milliseconds;
+    public int Murders => _numberOfMurders;
+
+    private int _minutes;
+    private int _seconds;
+    private int _milliseconds;
+
+    private int _numberOfMurders;
     private float _currentTime;
     private WaitForSeconds _showFpsCooldown;
+
+    public static GameInfo instance;
 
     private void Awake()
     {
@@ -28,11 +39,11 @@ public class GameInfo : MonoBehaviour
         {
             _currentTime += Time.deltaTime;
 
-            int minutes = (int)(_currentTime / 60);
-            int seconds = (int)_currentTime % 60;
-            int milliseconds = (int)(_currentTime * 100) % 100;
+            _minutes = (int)(_currentTime / 60);
+            _seconds = (int)_currentTime % 60;
+            _milliseconds = (int)(_currentTime * 100) % 100;
 
-            time.text = $"{minutes:00}:{seconds:00}:{milliseconds:00}";
+            time.text = $"{_minutes:00}:{_seconds:00}:{_milliseconds:00}";
 
             yield return null;
         }

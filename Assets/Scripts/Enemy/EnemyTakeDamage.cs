@@ -8,7 +8,7 @@ public class EnemyTakeDamage : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Weapon"))
+        if (collision.CompareTag(Tags.weapon))
         {
             health.TakeDamage(playersStatsSO.Get(StatType.Damage).value);
             playerHealth.TakeHealth(playersStatsSO.Get(StatType.Vampirism).value);

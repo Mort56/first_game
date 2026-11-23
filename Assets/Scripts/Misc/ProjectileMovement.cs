@@ -20,7 +20,7 @@ public abstract class AbstractProjectileMovement : MonoBehaviour
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Wall") || collision.CompareTag("Weapon"))
+        if (collision.CompareTag(Tags.wall) || collision.CompareTag(Tags.weapon))
         {
             _direction = Vector2.zero;
             _isNeedDestroy = true;

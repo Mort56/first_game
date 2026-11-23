@@ -29,6 +29,7 @@ public class SpearController : AbstractFindByRadius, IAttacker
             _currentSpear = SpearSpawner.Instance.GetItem();
             _currentSpear.transform.position = PlayerTarget.playerTransform.position;
             _currentSpear.GetTargetVector(_currentTargetObject.transform.position);
+            _currentSpear.SetScale(transform);
             _currentSpear.TurnsStart();
         }
     }

@@ -20,13 +20,13 @@ public abstract class AbstractEnemyAttack : MonoBehaviour
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
+        if (collision.CompareTag(Tags.player))
             playerHealth.TakeDamage(damage);
     }
 
     protected void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag(Tags.player))
             playerHealth.TakeDamage(contactDamage);
     }
 

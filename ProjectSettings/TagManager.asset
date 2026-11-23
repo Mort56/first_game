@@ -4,11 +4,10 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - Level 3
-  - Level 2
   - Enemy
   - Weapon
   - Wall
+  - CameraConfiner
   layers:
   - Default
   - TransparentFX

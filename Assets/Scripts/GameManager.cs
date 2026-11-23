@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     public void Initial(Weapon weapon)
     {
         currentWeapon = weapon;
-        playerStatsSO.WeaponInitial(weapon);
+        if (playerStatsSO != null)
+            playerStatsSO.WeaponInitial(weapon);
     }
 }

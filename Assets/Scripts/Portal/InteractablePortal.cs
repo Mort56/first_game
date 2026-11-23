@@ -1,10 +1,14 @@
-using UnityEngine.SceneManagement;
 using UnityEngine;
 
 public class InteractablePortal : AbstractInteractable
 {
-    private static readonly string GameScene = "Game";
     [SerializeField] private GameObject gameManager;
+    [SerializeField] private SceneChange sceneChange;
+
+    private void Awake()
+    {
+        sceneChange = FindAnyObjectByType<SceneChange>();
+    }
 
     protected override void StartAnimation()
     {
@@ -14,6 +18,6 @@ public class InteractablePortal : AbstractInteractable
     public void StartGame()
     {
         DontDestroyOnLoad(gameManager);
-        SceneManager.LoadScene(GameScene);
+        sceneChange.StartChangeScene(Scenes.game);
     }
 }

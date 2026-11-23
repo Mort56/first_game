@@ -17,6 +17,7 @@ public abstract class AbstractFindByRadius : MonoBehaviour
         contactFilter = new ContactFilter2D();
         contactFilter.SetLayerMask(targetLayer);
         contactFilter.useLayerMask = true;
+        contactFilter.useTriggers = true;
     }
 
     protected virtual void EffectToTargetInRadius()

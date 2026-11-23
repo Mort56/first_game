@@ -59,6 +59,17 @@ MonoBehaviour:
       card * 3)"
     component: 8
     value: 1
+  - id: 109
+    icon: {fileID: 600177778240098165, guid: 4194317c3f0a551478002e5cecf46c2c, type: 3}
+    description: "Scale \u2014 the size of your weapon, which affects its collider"
+    component: 9
+    value: 0.1
+  - id: 110
+    icon: {fileID: 2887674873923252706, guid: d42ad02ca7ca0894e98d2418aac99f4e, type: 3}
+    description: "Magnetism \u2014 the distance at which the expirience sphere will
+      react to you"
+    component: 10
+    value: 0.2
   currentItem:
     id: 108
     icon: {fileID: 6978476122321447959, guid: ad8a5fe0461f18e44a3f4aa5dce0b33c, type: 3}

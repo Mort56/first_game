@@ -1,13 +1,16 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenuButton : MonoBehaviour
 {
-    private string _startGameScene = "StartGame";
+    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private GameObject dontDestroyOnLoadObject;
+    [SerializeField] private SceneChange sceneChange;
+
     public void onClickStart()
     {
-        SceneManager.LoadScene(_startGameScene);
-        Time.timeScale = 1.0f;
+        DontDestroyOnLoad(dontDestroyOnLoadObject);
+        sceneChange.StartChangeScene(Scenes.startGame);
+        gameObject.SetActive(false);
     }
 
     public void onClickQuit()

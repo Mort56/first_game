@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Health playerHealth;
     [SerializeField] private Stamina stamina;
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Canvas playerCanvas;
 
     private Stat defaultSpeed;
     private Stat currentHealth;
@@ -87,6 +88,8 @@ public class Player : MonoBehaviour
     public void EnableMovement()
     {
         _canMove = true;
+        if (playerCanvas != null)
+            playerCanvas.gameObject.SetActive(true);
     }
 
     private void OnDisable()

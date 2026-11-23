@@ -64,7 +64,7 @@ public class WeaponController : MonoBehaviour
 
     private void _scale_onValueChanged(float obj)
     {
-        _currentWeaponComponent.transform.localScale += Vector3.one * _scale.value;
+        _currentWeaponComponent.transform.localScale = new Vector3(_scale.value, _scale.value, 0f);
     }
 
     private void OnDisable()

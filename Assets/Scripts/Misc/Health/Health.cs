@@ -7,6 +7,7 @@ public class Health : MonoBehaviour
     private float _maxHealth;
     private float _shield;
     private float _currentHealth;
+    private bool _isDie = false;
     
     private float _deathDuration = 0.15f;
     private WaitForSeconds _waitDeathDuration;
@@ -26,15 +27,19 @@ public class Health : MonoBehaviour
     
     public void TakeDamage(float damage)
     {
-        if (_shield <= damage)
-            _currentHealth -= damage - _shield;
-        if (_currentHealth < 0)
-            _currentHealth = 0;
-        onHealthDown?.Invoke(this, EventArgs.Empty);
-        if (_currentHealth <= 0)
+        if (!_isDie)
         {
-            onDeath?.Invoke(this, EventArgs.Empty);
-            StartCoroutine(DieCoroutine());
+            if (_shield <= damage)
+                _currentHealth -= damage - _shield;
+            if (_currentHealth < 0)
+                _currentHealth = 0;
+            onHealthDown?.Invoke(this, EventArgs.Empty);
+            if (_currentHealth <= 0)
+            {
+                _isDie = true;
+                onDeath?.Invoke(this, EventArgs.Empty);
+                StartCoroutine(DieCoroutine());
+            }
         }
     }
 

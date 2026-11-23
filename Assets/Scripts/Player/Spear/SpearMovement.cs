@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEngine;
 
 public class SpearMovement : AbstractProjectileMovement
 {
@@ -22,10 +23,15 @@ public class SpearMovement : AbstractProjectileMovement
 
     protected override void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
-        if (collision.CompareTag("Wall"))
+        if (collision.CompareTag(Tags.wall))
         {
             StopAllCoroutines();
             SpearSpawner.Instance.ReturnItem(this);
         }
+    }
+
+    public void SetScale(Transform transform)
+    {
+        this.transform.localScale = transform.localScale;
     }
 }
