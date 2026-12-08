@@ -1,20 +1,18 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 public class Stamina : MonoBehaviour
 {
-    [SerializeField] private float changeValue;
-    [SerializeField] private float filledUpDuration;
+    [SerializeField] private float drainPerSecond;
+    [SerializeField] private float fillDuration;
     [SerializeField] private PlayerStatsController playerStatsSO;
 
     private Stat _maxStamina;
     private float _currentStamina;
-    
-    private bool _isCanRun = true;
-    private bool _isRun = false;
+    private bool _canRun = true;
 
     public event EventHandler onFilledChange;
+    public bool IsRun { get; private set; }
 
     private void Awake()
     {
@@ -24,7 +22,7 @@ public class Stamina : MonoBehaviour
     private void Start()
     {
         _currentStamina = _maxStamina.value;
-        onFilledChange?.Invoke(this, new EventArgs());
+        onFilledChange?.Invoke(this, EventArgs.Empty);
     }
 
     public float GetNormalized()
@@ -34,51 +32,38 @@ public class Stamina : MonoBehaviour
 
     private void Update()
     {
-        if (_isCanRun && Input.GetKeyDown(KeyCode.LeftShift) && Time.timeScale > 0f)
-            StartCoroutine(RunCoroutine());
-        if (Input.GetKeyUp(KeyCode.LeftShift) && _isRun)
+        bool runPressed = PlayerInputController.Instance.IsRunPressed;
+
+        if (runPressed && _canRun)
         {
-            StopAllCoroutines();
-            _isCanRun = false;
-            StartCoroutine(FillStaminaCoroutine());
+            IsRun = true;
+            ChangeStamina(-drainPerSecond * Time.deltaTime);
+
+            if (_currentStamina <= 0f)
+            {
+                IsRun = false;
+                _canRun = false;
+            }
+        }
+        else
+        {
+            IsRun = false;
+
+            if (_currentStamina < _maxStamina.value)
+            {
+                _canRun = false;
+                ChangeStamina(_maxStamina.value / fillDuration * Time.deltaTime);
+            }
+            else
+            {
+                _canRun = true;
+            }
         }
     }
 
-    private IEnumerator RunCoroutine()
+    private void ChangeStamina(float delta)
     {
-        _isRun = true;
-        _isCanRun = false;
-        var progress = 1f;
-        while (progress > 0.01f)
-        {
-            progress = Mathf.Clamp01(_currentStamina / _maxStamina.value);
-            _currentStamina -= changeValue;
-            onFilledChange?.Invoke(this, EventArgs.Empty);
-            yield return null;
-        }
-        _currentStamina = 0f;
+        _currentStamina = Mathf.Clamp(_currentStamina + delta, 0f, _maxStamina.value);
         onFilledChange?.Invoke(this, EventArgs.Empty);
-        StartCoroutine(FillStaminaCoroutine());
-    }
-
-    public bool IsRun => _isRun;
-
-    private IEnumerator FillStaminaCoroutine()
-    {
-        _isRun = false;
-        var progress = Mathf.Clamp01(_currentStamina / _maxStamina.value);
-        var elapsed = progress * filledUpDuration;
-        while (progress < 0.99f)
-        {
-            progress = Mathf.Clamp01(elapsed / filledUpDuration);
-            elapsed += Time.deltaTime;
-            _currentStamina = _maxStamina.value * progress;
-            onFilledChange?.Invoke(this, EventArgs.Empty);
-            yield return null;
-        }
-        _currentStamina = _maxStamina.value;
-        onFilledChange?.Invoke(this, EventArgs.Empty);
-        _isCanRun = true;
-        yield return null;
     }
 }

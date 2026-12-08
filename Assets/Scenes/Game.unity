@@ -139,7 +139,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &13195123
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -196,6 +196,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!4 &13195124
 Transform:
   m_ObjectHideFlags: 0
@@ -600,7 +601,7 @@ MonoBehaviour:
   m_OverrideArea: 1
   m_Area: 0
   m_IgnoreFromBuild: 0
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!4 &465547324
 Transform:
   m_ObjectHideFlags: 0
@@ -618,7 +619,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &465547325
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -675,6 +676,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1001 &515387058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36318,7 +36320,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &572693246
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -36375,6 +36377,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!4 &572693247
 Transform:
   m_ObjectHideFlags: 0
@@ -36717,6 +36720,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6109391833958255923, guid: b0a98462b2e7203488e33bb5a4afdb88, type: 3}
+      propertyPath: drainPerSecond
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7521136457504276840, guid: b0a98462b2e7203488e33bb5a4afdb88, type: 3}
       propertyPath: targetObject
       value: 
@@ -36828,7 +36835,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &773734388
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -36885,6 +36892,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!4 &773734389
 Transform:
   m_ObjectHideFlags: 0
@@ -37173,10 +37181,6 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 768411943}
-    - target: {fileID: 3564297386921115102, guid: e87e37342c4b0ad49838d616f2817d4a, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5004806930497272548, guid: e87e37342c4b0ad49838d616f2817d4a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.673279
@@ -37220,10 +37224,6 @@ PrefabInstance:
     - target: {fileID: 5891738852739306987, guid: e87e37342c4b0ad49838d616f2817d4a, type: 3}
       propertyPath: m_Name
       value: MegaSkeleton
-      objectReference: {fileID: 0}
-    - target: {fileID: 5891738852739306987, guid: e87e37342c4b0ad49838d616f2817d4a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6945025008447664519, guid: e87e37342c4b0ad49838d616f2817d4a, type: 3}
       propertyPath: playerHealth
@@ -37556,7 +37556,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &1612541343
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -37613,6 +37613,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!4 &1612541344
 Transform:
   m_ObjectHideFlags: 0
@@ -37804,7 +37805,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1730273451
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -37861,6 +37862,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1001 &1751120751
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38443,10 +38445,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8683546724076327747, guid: 5bb41cd81e376f0419a94ecb7c4dbc33, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38477,10 +38475,6 @@ PrefabInstance:
       propertyPath: playersStatsSO
       value: 
       objectReference: {fileID: 768411942}
-    - target: {fileID: 6357413678605427793, guid: 690b0882191628f429882c751091f9eb, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7315601796135546984, guid: 690b0882191628f429882c751091f9eb, type: 3}
       propertyPath: m_Name
       value: Witch
@@ -38594,10 +38588,6 @@ PrefabInstance:
     - target: {fileID: 1901527111264881568, guid: dcecd513857ea5f4985374292658db1d, type: 3}
       propertyPath: m_Name
       value: Slime
-      objectReference: {fileID: 0}
-    - target: {fileID: 5132026298235987766, guid: dcecd513857ea5f4985374292658db1d, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7516209751075108926, guid: dcecd513857ea5f4985374292658db1d, type: 3}
       propertyPath: playerHealth

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyMovement : MonoBehaviour
+public class EnemyMovement : MonoBehaviour, IPoolable
 {
     private static readonly int IsAttackedHash = Animator.StringToHash("isAttacked");
     [SerializeField] private EnemySpawnFade enemySpawnFade;
@@ -129,7 +129,15 @@ public class EnemyMovement : MonoBehaviour
         _speed += value;
         navMesh.speed = _speed;
     }
-        
+
+    public void OnSpawn()
+    {
+        animator.SetBool(IsAttackedHash, _attackReset);
+        _state = EnemyState.chase;
+        _isAttacking = false;
+        navMesh.isStopped = false;
+        navMesh.ResetPath();
+    }
 }
 
 public enum EnemyState

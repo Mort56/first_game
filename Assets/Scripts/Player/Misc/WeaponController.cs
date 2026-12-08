@@ -20,8 +20,6 @@ public class WeaponController : MonoBehaviour
 
     public Weapon Data { get; private set; }
 
-    public event Action<Weapon> onStatsChanged;
-
     private void Awake()
     {
         Data = GameManager.Instance.currentWeapon;
@@ -34,7 +32,6 @@ public class WeaponController : MonoBehaviour
 
     private void Start()
     {
-        onStatsChanged(Data);
         StartCoroutine(weaponAttackCoroutine());
     }
 

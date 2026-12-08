@@ -33,5 +33,6 @@ public abstract class AbstractEnemyAttack : MonoBehaviour
     public void Increase(float value)
     {
         damage += value;
+        contactDamage = damage / 2f;
     }
 }

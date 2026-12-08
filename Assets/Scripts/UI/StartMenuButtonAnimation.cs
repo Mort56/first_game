@@ -12,7 +12,7 @@ public class StartMenuButtonAnimation : MonoBehaviour
 
     private void Update()
     {
-        if (Input.anyKey && !_onClick)
+        if (PlayerInputController.Instance.IsAnyButtonPressed && !_onClick)
         {
             image.DOFade(1f, 1f).
                 SetEase(Ease.Linear).

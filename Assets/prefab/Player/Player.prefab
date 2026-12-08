@@ -100,6 +100,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &36803692426486756
 GameObject:
   m_ObjectHideFlags: 0
@@ -196,6 +198,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &213164044920770157
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,6 +296,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &408880135902245874
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,6 +357,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1614089582377042741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -473,6 +481,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &887476249319218695
 GameObject:
   m_ObjectHideFlags: 0
@@ -573,6 +583,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &901755502676207321
 GameObject:
   m_ObjectHideFlags: 0
@@ -632,6 +644,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &5611403893908941392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1097,6 +1111,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1460714838471837892
 GameObject:
   m_ObjectHideFlags: 0
@@ -1156,6 +1172,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &7163306695390940324
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1482,6 +1500,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1864377044467420596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1578,6 +1598,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1879025933716710802
 GameObject:
   m_ObjectHideFlags: 0
@@ -1637,6 +1659,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &3630321204022013931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1824,6 +1848,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &2309471892685283710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1909,6 +1935,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &402771474699340325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2236,8 +2264,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a98e66d5a03cbb45b181dc5c2a792c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stamina
-  changeValue: 0.1
-  filledUpDuration: 4
+  drainPerSecond: 0.5
+  fillDuration: 3
   playerStatsSO: {fileID: 603307591076750152}
 --- !u!114 &603307591076750152
 MonoBehaviour:
@@ -2467,7 +2495,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4205168836814778722
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2524,6 +2552,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+  m_BlendShapeWeights: []
 --- !u!95 &1389531856229752305
 Animator:
   serializedVersion: 7
@@ -2659,6 +2688,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &2696554576072025854
 GameObject:
   m_ObjectHideFlags: 0
@@ -3260,6 +3291,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &3485006975805677161
 GameObject:
   m_ObjectHideFlags: 0
@@ -3571,6 +3604,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &3892924849817334677
 GameObject:
   m_ObjectHideFlags: 0
@@ -3735,6 +3770,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &4047150239149205656
 GameObject:
   m_ObjectHideFlags: 0
@@ -3831,6 +3868,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &4222464171877271123
 GameObject:
   m_ObjectHideFlags: 0
@@ -3927,6 +3966,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &4253244847660961358
 GameObject:
   m_ObjectHideFlags: 0
@@ -4110,6 +4151,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &5009773125189070936
 GameObject:
   m_ObjectHideFlags: 0
@@ -4322,6 +4365,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &5002246068719229464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4444,6 +4489,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &5744127569195240124
 GameObject:
   m_ObjectHideFlags: 0
@@ -4503,6 +4550,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &6460589952796209044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4792,6 +4841,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &6484383069903425075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4918,6 +4969,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &6428498489428100203
 GameObject:
   m_ObjectHideFlags: 0
@@ -5419,6 +5472,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &7172474820453353972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5680,6 +5735,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &7432852618182277416
 GameObject:
   m_ObjectHideFlags: 0
@@ -5780,6 +5837,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &7500309246484197843
 GameObject:
   m_ObjectHideFlags: 0
@@ -5950,7 +6009,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3529042554540991211
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6007,6 +6066,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!60 &8206398113360996763
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -6205,6 +6265,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &7642829064429849496
 GameObject:
   m_ObjectHideFlags: 0
@@ -6403,6 +6465,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &7851661300388129813
 GameObject:
   m_ObjectHideFlags: 0
@@ -6895,6 +6959,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &8443479314039152326
 GameObject:
   m_ObjectHideFlags: 0
@@ -7124,6 +7190,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &3752630729478934395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7250,6 +7318,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &8743850370926520721
 GameObject:
   m_ObjectHideFlags: 0

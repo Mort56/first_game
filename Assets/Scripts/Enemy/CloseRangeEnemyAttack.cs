@@ -6,12 +6,10 @@ public class CloseRangeEnemyAttack : AbstractEnemyAttack
     [SerializeField] private Collider2D enemyAttackCollider;
     private Vector2 _defaultPolygonOffset;
 
-
-    protected override void Start()
+    private void OnEnable()
     {
-        base.Start();
-        _defaultPolygonOffset = enemyAttackCollider.offset;
-        enemyAttackCollider.enabled = false;
+        SetEnemyAttackCollider();
+        DisableAttackCollider();
     }
 
     public void EnableAttackCollider()
@@ -30,8 +28,18 @@ public class CloseRangeEnemyAttack : AbstractEnemyAttack
         enemyAttackCollider.offset += Vector2.right * attackColliderFlipOffsetX;
     }
 
-    public void ResetEnemyAttackCollider()
+    private void ResetEnemyAttackCollider()
     {
         enemyAttackCollider.offset = _defaultPolygonOffset;
+    }
+
+    private void SetEnemyAttackCollider()
+    {
+        _defaultPolygonOffset = enemyAttackCollider.offset;
+    }
+
+    private void OnDisable()
+    {
+        DisableAttackCollider();
     }
 }

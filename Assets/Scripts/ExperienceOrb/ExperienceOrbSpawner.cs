@@ -1,6 +1,6 @@
 public class ExperienceOrbSpawner : GenericItemPoolManager<ExperienceOrb>
 {
-    public static ExperienceOrbSpawner Instance;
+    public static ExperienceOrbSpawner Instance { get; private set; }
 
     protected override void Awake()
     {

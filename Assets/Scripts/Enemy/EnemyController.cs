@@ -1,8 +1,9 @@
 using UnityEngine;
 
-public class EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour, IPoolable
 {
     [SerializeField] private EnemyDatabase enemyDatabase;
+    [SerializeField] private EnemyMovement enemyMovement;
     [SerializeField] private Health health;
     [SerializeField] private int id;
     public Enemy Data { get; private set; }
@@ -21,5 +22,11 @@ public class EnemyController : MonoBehaviour
     private void Start()
     {
         health.ChangeMaxValue(Data.MaxHealth, Data.Shield);
+    }
+
+    public void OnSpawn()
+    {
+        health.OnSpawn();
+        enemyMovement.OnSpawn();
     }
 }

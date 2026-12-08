@@ -3,7 +3,7 @@ using SQLite;
 public class DatabaseManager : MonoBehaviour
 {
     private SQLiteConnection _db;
-    public static DatabaseManager Instance;
+    public static DatabaseManager Instance { get; private set; }
 
     private void Awake()
     {

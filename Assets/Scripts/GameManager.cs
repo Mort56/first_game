@@ -4,7 +4,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] WeaponDatabase weaponDatabase;
     [SerializeField] PlayerStatsController playerStatsSO;
-    public static GameManager Instance;
+    public static GameManager Instance { get; private set; }
 
     private void Awake()
     {
@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     public void Initial(Weapon weapon)
     {
         currentWeapon = weapon;
+        playerStatsSO = FindAnyObjectByType<PlayerStatsController>();
         if (playerStatsSO != null)
             playerStatsSO.WeaponInitial(weapon);
     }

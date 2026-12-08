@@ -22,7 +22,7 @@ public class GameInfo : MonoBehaviour
     private float _currentTime;
     private WaitForSeconds _showFpsCooldown;
 
-    public static GameInfo instance;
+    public static GameInfo instance { get; private set; }
 
     private void Awake()
     {

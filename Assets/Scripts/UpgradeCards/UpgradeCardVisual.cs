@@ -54,7 +54,7 @@ public class UpgradeCardVisual : MonoBehaviour
 
     private void SetSlotVisual(CardSlotUI slot, UpgradeCard card, Rarity rarity, float finalValue)
     {
-        slot.Description.text = card.Description + $"\n {card.Component} + {finalValue}";
+        slot.Description.text = card.Description + $"\n {card.Component} {(playerStatsSO.Get(card.Component).lowerIsBetter ? "-" : "+")} {finalValue}";
         slot.icon.sprite = card.Icon;
         slot.Border.sprite = rarityBorders[(int)rarity];
     }

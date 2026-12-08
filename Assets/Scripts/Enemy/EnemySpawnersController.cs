@@ -61,6 +61,8 @@ public class EnemySpawnersController : MonoBehaviour
             if (spawnChances >= spawnChanceForCurrentEnemy)
             {
                 _currentEnemy = enemySpawnersController[i].GetItem();
+                if (_currentEnemy != null)
+                    _currentEnemy.OnSpawn();
                 break;
             }
         }

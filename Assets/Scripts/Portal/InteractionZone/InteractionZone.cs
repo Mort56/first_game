@@ -5,12 +5,22 @@ public class InteractionZone : MonoBehaviour
     [SerializeField] private AbstractInteractable interactableObject;
     private bool _isPlayerInZone = false;
 
-    private void Update()
+    private void OnEnable()
     {
-        if (_isPlayerInZone && Input.GetKeyDown(KeyCode.E))
+        PlayerInputController.Instance.OnInteractPressed += Instance_OnInteractPressed;
+    }
+
+    private void Instance_OnInteractPressed()
+    {
+        if (_isPlayerInZone)
         {
             interactableObject.Interact();
         }
+    }
+
+    private void OnDisable()
+    {
+        PlayerInputController.Instance.OnInteractPressed -= Instance_OnInteractPressed;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

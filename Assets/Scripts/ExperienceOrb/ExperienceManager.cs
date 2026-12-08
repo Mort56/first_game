@@ -10,8 +10,7 @@ public class ExperienceManager : MonoBehaviour
     [SerializeField] private float maxExperienceByOrb = 12f;
     private float _currentExperience;
 
-    public static ExperienceManager Instance;
-
+    public static ExperienceManager Instance { get; private set; }
     private void Awake()
     {
         Instance = this;

@@ -254,9 +254,13 @@ namespace NavMeshPlus.Extensions
 
         public static void CollectSources(List<NavMeshBuildSource> sources, Collider2D collider, int area, NavMeshBuilder2dState builder)
         { 
+#if UNITY_2023_1_OR_NEWER
+            if (collider.compositeOperation != Collider2D.CompositeOperation.None)
+#else
             if (collider.usedByComposite)
+#endif
             {
-                collider = collider.GetComponent<CompositeCollider2D>();
+                collider = collider.composite;
             }
 
             Mesh mesh;
@@ -324,6 +328,12 @@ namespace NavMeshPlus.Extensions
                     }
 
                     CollectTile(tilemap, builder, vec3int, size, sharedMesh, rot, ref src);
+                    // CollectTile leaves `src` untouched when the tile has no sprite / mesh. A default
+                    // NavMeshBuildSource has shape Mesh (0) and a null sourceObject, so skip it.
+                    if (src.shape == NavMeshBuildSourceShape.Mesh && src.sourceObject == null)
+                    {
+                        continue;
+                    }
                     if (modifierTilemap && modifierTilemap.TryGetTileModifier(vec3int, tilemap, out NavMeshModifierTilemap.TileModifier tileModifier))
                     {
                         src.area = tileModifier.overrideArea ? tileModifier.area : area;

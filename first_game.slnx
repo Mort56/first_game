@@ -1,0 +1,10 @@
+﻿<Solution>
+  <Project Path="NavMeshPlusEditor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="NavMeshPlus.csproj" />
+  <Project Path="Assembly-CSharp-firstpass.csproj" />
+  <Project Path="Unity.Services.CloudDiagnostics.csproj" />
+  <Project Path="PSDImporterCustomPacker.csproj" />
+  <Project Path="Unity.Services.CloudDiagnostics.Editor.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>

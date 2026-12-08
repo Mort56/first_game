@@ -72,7 +72,7 @@ public class OnPlayerDie : MonoBehaviour
     {
         sequence?.Kill();
         
-        await UniTask.WaitUntil(() => Input.anyKeyDown);
+        await UniTask.WaitUntil(() => PlayerInputController.Instance.IsAnyButtonPressed);
 
         sequence = DOTween.Sequence();
         sequence.SetUpdate(true);

@@ -54,8 +54,8 @@ public class Player : MonoBehaviour
         _speed = defaultSpeed.value;
         if (_canMove)
         {
-            _movement.x = Input.GetAxisRaw("Horizontal");
-            _movement.y = Input.GetAxisRaw("Vertical");
+            _movement.x = PlayerInputController.Instance.MoveInput.x;
+            _movement.y = PlayerInputController.Instance.MoveInput.y;
         }
 
         if (stamina.IsRun)
@@ -68,7 +68,7 @@ public class Player : MonoBehaviour
             _lastDirection = _movement.normalized;
         }
 
-        if (Input.anyKeyDown && !_canMove)
+        if (PlayerInputController.Instance.IsAnyButtonPressed && !_canMove)
             animator.SetTrigger(GetUpHash);
     }
 

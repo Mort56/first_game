@@ -18,7 +18,7 @@ public class PlayerStatsController : MonoBehaviour
         _stats.Add(StatType.Vampirism, new Stat(playerStatsSO.Vampirism));
         _stats.Add(StatType.Shield, new Stat(playerStatsSO.Shield));
         _stats.Add(StatType.Speed, new Stat(playerStatsSO.Speed));
-        _stats.Add(StatType.AttackCooldown, new Stat(0));
+        _stats.Add(StatType.AttackCooldown, new Stat(0, true));
         _stats.Add(StatType.Damage, new Stat(0));
         _stats.Add(StatType.Count, new Stat(0));
         _stats.Add(StatType.Scale, new Stat(0));
@@ -51,7 +51,11 @@ public class PlayerStatsController : MonoBehaviour
 
     private void Apply(StatType type, float amount)
     {
-        _stats[type].Add(amount);
+        var stat = _stats[type];
+        if (stat.lowerIsBetter)
+            stat.Add(-amount);
+        else
+            stat.Add(amount);
     }
 
     public Stat Get(StatType type)

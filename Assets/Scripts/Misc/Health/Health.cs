@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Health : MonoBehaviour
+public class Health : MonoBehaviour, IPoolable
 {
     private float _maxHealth;
     private float _shield;
@@ -84,5 +84,11 @@ public class Health : MonoBehaviour
         _currentHealth = _maxHealth;
         _shield = shield;
         onHealthUp?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void OnSpawn()
+    {
+        _currentHealth = _maxHealth;
+        _isDie = false;
     }
 }
