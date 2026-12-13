@@ -79,6 +79,6 @@ public class ObjectPool<T> where T : MonoBehaviour
     public void Expand(int count)
     {
         for (var i = 0; i < count; i++)
-            CreateObject(true);
+            CreateObject(false);
     }
 }

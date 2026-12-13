@@ -18,6 +18,7 @@ public class Blink : MonoBehaviour
 
     private void OnEnable()
     {
+        spriteRenderer.material = _defaultMaterial;
         health.onHealthDown += Health_onTakeHit;
     }
 

@@ -7,6 +7,11 @@ public abstract class AbstractProjectileMovement : MonoBehaviour
     protected float _damage;
     protected Vector2 _direction;
 
+    protected virtual void OnEnable()
+    {
+        _isNeedDestroy = false;
+    }
+
     public virtual void GetTargetVector(Vector2 targetPosition, float damage=0)
     {
         _damage = damage;

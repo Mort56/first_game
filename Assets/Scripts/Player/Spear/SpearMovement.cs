@@ -5,6 +5,13 @@ public class SpearMovement : AbstractProjectileMovement
 {
     private float _angle;
     private float _rotationValue = 12f;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _angle = 0;
+    }
+
     public void TurnsStart()
     {
         StartCoroutine(TurnsCoroutine());
